@@ -156,7 +156,7 @@ const thumbAriaLabelledby = computed(() => {
             cn(
               'block size-5 rounded-full border-2 border-ink bg-raised shadow-sm',
               'outline-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
-              'transition-[scale] duration-[var(--p0seid0n-duration-fast)] ease-spring hover:scale-105 data-dragging:scale-95 motion-reduce:transition-none',
+              'transition-[scale] duration-[var(--p0seid0n-duration-fast)] ease-spring hover:scale-105 data-dragging:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:data-dragging:scale-100',
               'data-[disabled]:pointer-events-none',
             )
           "

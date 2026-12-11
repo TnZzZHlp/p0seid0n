@@ -48,7 +48,9 @@ function onThemeChange(next: string | null) {
           :class="menuItem"
         >
           <span class="flex size-3.5 shrink-0 items-center justify-center">
-            <MenuItemIndicator class="before:hidden">
+            <MenuItemIndicator
+              class="before:hidden motion-safe:transition-[opacity,scale] motion-safe:duration-[var(--p0seid0n-duration-fast)] motion-safe:ease-spring data-starting-style:motion-safe:opacity-0 data-starting-style:motion-safe:scale-[0.85] data-ending-style:motion-safe:opacity-0 data-ending-style:motion-safe:scale-[0.85] data-ending-style:motion-safe:ease-out-expo"
+            >
               <span class="block size-1.5 rounded-full bg-ink" />
             </MenuItemIndicator>
           </span>

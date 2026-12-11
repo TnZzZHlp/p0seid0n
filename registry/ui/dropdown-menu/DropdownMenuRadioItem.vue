@@ -54,10 +54,12 @@ const forwarded = computed(() => {
       >
         <span class="flex size-3.5 shrink-0 items-center justify-center">
           <Transition
-            enter-active-class="motion-safe:animate-check-in"
-            leave-active-class="motion-safe:animate-check-out"
+            enter-active-class="motion-safe:transition-[opacity,scale] motion-safe:duration-[var(--p0seid0n-duration-fast)] motion-safe:ease-spring"
+            enter-from-class="motion-safe:opacity-0 motion-safe:scale-[0.85]"
+            leave-active-class="motion-safe:transition-[opacity,scale] motion-safe:duration-[var(--p0seid0n-duration-fast)] motion-safe:ease-out-expo"
+            leave-to-class="motion-safe:opacity-0 motion-safe:scale-[0.85]"
           >
-            <span v-if="checked" class="flex items-center justify-center text-ink">
+            <span v-show="checked" class="flex items-center justify-center text-ink">
               <slot name="indicator"><span class="size-1.5 rounded-full bg-ink" /></slot>
             </span>
           </Transition>

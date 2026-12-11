@@ -54,7 +54,7 @@ useDialogDismiss(
 
 <template>
   <DialogBackdrop
-    class="fixed inset-0 z-40 bg-[color-mix(in_oklab,var(--color-ink)_45%,transparent)] motion-safe:animate-fade-in data-ending-style:motion-safe:animate-fade-out"
+    class="fixed inset-0 z-40 bg-[color-mix(in_oklab,var(--color-ink)_45%,transparent)] motion-safe:transition-opacity motion-safe:duration-[var(--p0seid0n-duration-slow)] motion-safe:ease-out-expo data-starting-style:motion-safe:opacity-0 data-ending-style:motion-safe:duration-[var(--p0seid0n-duration-fast)] data-ending-style:motion-safe:opacity-0"
   />
   <SdkDialogContent
     v-bind="forwarded"

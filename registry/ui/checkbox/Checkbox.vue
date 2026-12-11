@@ -73,7 +73,7 @@ const ariaInvalid = computed(() => {
     "
   >
     <CheckboxIndicator
-      class="flex items-center justify-center text-current before:hidden motion-safe:animate-check-in data-ending-style:motion-safe:animate-check-out"
+      class="flex items-center justify-center text-current before:hidden motion-safe:transition-[opacity,scale] motion-safe:duration-[var(--p0seid0n-duration-fast)] motion-safe:ease-spring data-starting-style:motion-safe:opacity-0 data-starting-style:motion-safe:scale-[0.85] data-ending-style:motion-safe:opacity-0 data-ending-style:motion-safe:scale-[0.85] data-ending-style:motion-safe:ease-out-expo"
     >
       <slot name="indicator" :state="state.checked">
         <svg

@@ -21,22 +21,24 @@ colour and radius tokens, and is bridged into Tailwind v4 through `@theme inline
 | --- | --- | --- |
 | `--p0seid0n-duration-fast` | `120ms` | exits, hover highlights, check indicators |
 | `--p0seid0n-duration-normal` | `160ms` | menus, tooltips, inputs, switches, tab panels |
-| `--p0seid0n-duration-slow` | `200ms` | modal dialogs, backdrops, sliding tab pill, toast reflow |
-| `--p0seid0n-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | crisp deceleration on enter |
-| `--p0seid0n-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | clean acceleration on exit |
+| `--p0seid0n-duration-slow` | `200ms` | modal dialogs, backdrops, sliding tab pill, toast reflow, drawer exit |
+| `--p0seid0n-duration-drawer` | `280ms` | drawer entry |
+| `--p0seid0n-ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | crisp deceleration on entry and exit |
+| `--p0seid0n-ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | movement between on-screen positions |
+| `--p0seid0n-ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | smooth drawer entry and exit |
 | `--p0seid0n-ease-spring` | `cubic-bezier(0.22, 1, 0.36, 1)` | button detent, switch thumb, sliding tab indicator |
 
 ## Inspect in slow motion
 
-Flip the switch below to multiply all three `--p0seid0n-duration-*` tokens by 4x
+Flip the switch below to multiply all four `--p0seid0n-duration-*` tokens by 4x
 on `<html>`, then interact with any control in the preview:
 
 <Example name="motion-inspector"><MotionInspector /></Example>
 
 ## Reduced motion
 
-Every keyframe utility is gated behind `motion-safe:` and every CSS transition
-carries `motion-reduce:transition-none`. Under `prefers-reduced-motion: reduce`,
-all components switch state instantaneously with zero residual transform or delay.
+Components gate motion with `motion-safe:` or disable transitions with
+`motion-reduce:transition-none` so changes don't animate under
+`prefers-reduced-motion: reduce`.
 
 Next: browse components starting with [Button](/components/button).

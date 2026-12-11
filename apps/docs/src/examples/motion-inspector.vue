@@ -33,6 +33,7 @@ const DURATION_TOKENS = [
   ['--p0seid0n-duration-fast', '480ms'],
   ['--p0seid0n-duration-normal', '640ms'],
   ['--p0seid0n-duration-slow', '800ms'],
+  ['--p0seid0n-duration-drawer', '1120ms'],
 ] as const
 
 function syncSpeed(slow: boolean): void {
@@ -87,7 +88,7 @@ const ToastLauncher = defineComponent({
           <span>4x slow motion</span>
         </label>
         <Badge :variant="slowMotion ? 'accent' : 'outline'">
-          {{ slowMotion ? '480 / 640 / 800ms' : '120 / 160 / 200ms' }}
+          {{ slowMotion ? '480 / 640 / 800 / 1120ms' : '120 / 160 / 200 / 280ms' }}
         </Badge>
       </div>
 
@@ -119,8 +120,8 @@ const ToastLauncher = defineComponent({
           <DialogContent>
             <DialogTitle>Modal enter and exit</DialogTitle>
             <DialogDescription>
-              Both the backdrop and the panel animate on open and suspend unmounting until the exit
-              keyframe completes.
+              Both the backdrop and the panel transition on open and stay mounted until the exit
+              transition finishes.
             </DialogDescription>
             <div class="mt-5 flex justify-end">
               <DialogClose as-child>
@@ -148,7 +149,7 @@ const ToastLauncher = defineComponent({
           vertically without flashing on first paint.
         </TabsContent>
         <TabsContent value="exit">
-          Paired exit keyframes let ui-sdk finish animating before removing nodes from the DOM.
+          Exit transitions let ui-sdk finish animating before removing nodes from the DOM.
         </TabsContent>
       </Tabs>
     </div>

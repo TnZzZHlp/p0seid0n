@@ -5,7 +5,7 @@ export type SheetSide = 'top' | 'right' | 'bottom' | 'left'
 export const sheetVariants = cva(
   [
     'fixed inset-auto z-50 m-0 flex h-auto max-h-dvh flex-col gap-4 rounded-none border-0 border-line bg-raised p-6 shadow-popup outline-none',
-    'motion-safe:animate-sheet-in data-ending-style:motion-safe:animate-sheet-out',
+    'motion-safe:transition-[translate] motion-safe:duration-[var(--p0seid0n-duration-drawer)] motion-safe:ease-drawer data-starting-style:motion-safe:translate-x-[var(--p0seid0n-sheet-x,100%)] data-starting-style:motion-safe:translate-y-[var(--p0seid0n-sheet-y,0%)] data-ending-style:motion-safe:duration-[var(--p0seid0n-duration-slow)] data-ending-style:motion-safe:translate-x-[var(--p0seid0n-sheet-x,100%)] data-ending-style:motion-safe:translate-y-[var(--p0seid0n-sheet-y,0%)]',
   ].join(' '),
   {
     variants: {

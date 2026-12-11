@@ -43,6 +43,7 @@ const forwarded = computed(() => {
     <DialogContent
       v-bind="forwarded"
       hide-close
+      instant
       :class="cn('overflow-hidden p-0', attrs.class as ClassValue)"
     >
       <DialogTitle class="sr-only">{{ title }}</DialogTitle>

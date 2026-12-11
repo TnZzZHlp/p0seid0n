@@ -4,7 +4,8 @@ export const paginationButton = [
   'outline-none hover:bg-control hover:text-ink',
   'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ink',
   'data-disabled:pointer-events-none data-disabled:opacity-55 before:hidden after:hidden',
-  'transition-[background-color,color] duration-[var(--p0seid0n-duration-fast)] ease-out-expo motion-reduce:transition-none',
+  'active:scale-[0.98] data-disabled:active:scale-100 motion-reduce:active:scale-100',
+  'transition-[background-color,color,scale] duration-[var(--p0seid0n-duration-fast)] ease-spring motion-reduce:transition-none',
 ].join(' ')
 
 export const paginationItemButton = [

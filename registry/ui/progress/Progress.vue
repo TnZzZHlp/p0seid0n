@@ -41,6 +41,11 @@ const isIndeterminate = computed(
 
 const value = computed(() => (isIndeterminate.value ? null : props.modelValue))
 
+const clampedPercent = computed(() => {
+  if (isIndeterminate.value || props.modelValue === null || props.modelValue === undefined) return 0
+  return Math.max(0, Math.min(100, (props.modelValue / safeMax.value) * 100))
+})
+
 const toneClass = computed(() => {
   if (props.tone === 'accent') return 'bg-accent'
   if (props.tone === 'danger') return 'bg-danger'
@@ -67,9 +72,20 @@ const toneClass = computed(() => {
           toneClass,
           isIndeterminate
             ? 'w-2/5 motion-safe:animate-progress-indeterminate motion-reduce:translate-x-3/4'
-            : 'transition-[width] duration-[var(--p0seid0n-duration-slow)] ease-out-expo motion-reduce:transition-none',
+            : 'w-full transition-transform duration-[var(--p0seid0n-duration-slow)] ease-out-expo motion-reduce:transition-none',
         )
       "
-    />
+    >
+      <template #render="{ props: part }">
+        <div
+          v-bind="part"
+          :style="
+            !isIndeterminate
+              ? { width: '100%', transform: `translate3d(${clampedPercent - 100}%, 0, 0)` }
+              : undefined
+          "
+        />
+      </template>
+    </ProgressIndicator>
   </ProgressRoot>
 </template>

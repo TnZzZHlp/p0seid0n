@@ -26,7 +26,7 @@ defineProps<{ record: ToastRecord }>()
     :class="
       cn(
         toastCard,
-        'relative flex-nowrap overflow-hidden pl-5 motion-safe:animate-toast-in data-ending-style:pointer-events-none data-ending-style:motion-safe:animate-toast-out',
+        'relative flex-nowrap overflow-hidden pl-5 motion-safe:transition-[opacity,scale,translate] motion-safe:duration-[var(--p0seid0n-duration-slow)] motion-safe:ease-out-expo data-starting-style:motion-safe:opacity-0 data-starting-style:motion-safe:translate-y-2.5 data-starting-style:motion-safe:scale-[0.97] data-ending-style:pointer-events-none data-ending-style:motion-safe:duration-[var(--p0seid0n-duration-normal)] data-ending-style:motion-safe:opacity-0 data-ending-style:motion-safe:translate-x-4 data-ending-style:motion-safe:scale-[0.97]',
       )
     "
     :style="{ order: record.version }"

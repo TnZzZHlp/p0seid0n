@@ -72,7 +72,6 @@ const forwarded = computed(() => {
       cn(
         'relative flex min-h-9 cursor-pointer select-none items-center gap-2 rounded-[10px] px-2.5 py-1.5',
         'text-[14px] font-medium text-ink-muted outline-none',
-        'transition-[background-color,color] duration-[var(--p0seid0n-duration-fast)] ease-out-expo motion-reduce:transition-none',
         'data-[highlighted]:bg-control data-[highlighted]:text-ink',
         'data-[disabled]:pointer-events-none data-[disabled]:opacity-55',
         attrs.class as ClassValue,

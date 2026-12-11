@@ -20,13 +20,15 @@
 
   --p0seid0n-shadow-popup: 0 12px 32px -8px light-dark(rgba(26, 36, 34, 0.18), rgba(0, 0, 0, 0.6));
 
-  --p0seid0n-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --p0seid0n-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --p0seid0n-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --p0seid0n-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --p0seid0n-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --p0seid0n-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
   --p0seid0n-duration-fast: 120ms;
   --p0seid0n-duration-normal: 160ms;
   --p0seid0n-duration-slow: 200ms;
+  --p0seid0n-duration-drawer: 280ms;
 }
 
 :root.light {
@@ -61,37 +63,34 @@
   --shadow-popup: var(--p0seid0n-shadow-popup);
 
   --ease-out-expo: var(--p0seid0n-ease-out);
-  --ease-in-quad: var(--p0seid0n-ease-in);
+  --ease-in-out-quart: var(--p0seid0n-ease-in-out);
+  --ease-drawer: var(--p0seid0n-ease-drawer);
   --ease-spring: var(--p0seid0n-ease-spring);
 
   --animate-fade-in: p0seid0n-fade-in var(--p0seid0n-duration-slow) var(--p0seid0n-ease-out) both;
-  --animate-fade-out: p0seid0n-fade-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-in)
+  --animate-fade-out: p0seid0n-fade-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-out)
     forwards;
   --animate-dialog-in: p0seid0n-dialog-in var(--p0seid0n-duration-slow) var(--p0seid0n-ease-out)
     both;
-  --animate-dialog-out: p0seid0n-dialog-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-in)
+  --animate-dialog-out: p0seid0n-dialog-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-out)
     forwards;
   --animate-pop-in: p0seid0n-pop-in var(--p0seid0n-duration-normal) var(--p0seid0n-ease-out) both;
-  --animate-pop-out: p0seid0n-pop-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-in)
+  --animate-pop-out: p0seid0n-pop-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-out)
     forwards;
   --animate-panel-in: p0seid0n-panel-in var(--p0seid0n-duration-normal) var(--p0seid0n-ease-out)
     both;
   --animate-toast-in: p0seid0n-toast-in var(--p0seid0n-duration-slow) var(--p0seid0n-ease-out) both;
-  --animate-toast-out: p0seid0n-toast-out var(--p0seid0n-duration-normal) var(--p0seid0n-ease-in)
+  --animate-toast-out: p0seid0n-toast-out var(--p0seid0n-duration-normal) var(--p0seid0n-ease-out)
     forwards;
   --animate-check-in: p0seid0n-check-in var(--p0seid0n-duration-fast) var(--p0seid0n-ease-spring)
     both;
-  --animate-check-out: p0seid0n-check-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-in)
+  --animate-check-out: p0seid0n-check-out var(--p0seid0n-duration-fast) var(--p0seid0n-ease-out)
     forwards;
-  --animate-accordion-down: p0seid0n-accordion-down var(--p0seid0n-duration-normal)
-    var(--p0seid0n-ease-out) both;
-  --animate-accordion-up: p0seid0n-accordion-up var(--p0seid0n-duration-fast)
-    var(--p0seid0n-ease-in) forwards;
-  --animate-sheet-in: p0seid0n-sheet-in var(--p0seid0n-duration-slow) var(--p0seid0n-ease-out) both;
-  --animate-sheet-out: p0seid0n-sheet-out var(--p0seid0n-duration-normal) var(--p0seid0n-ease-in)
+  --animate-sheet-in: p0seid0n-sheet-in var(--p0seid0n-duration-drawer) var(--p0seid0n-ease-drawer)
+    both;
+  --animate-sheet-out: p0seid0n-sheet-out var(--p0seid0n-duration-slow) var(--p0seid0n-ease-drawer)
     forwards;
-  --animate-progress-indeterminate: p0seid0n-progress-indeterminate 1.4s var(--p0seid0n-ease-out)
-    infinite;
+  --animate-progress-indeterminate: p0seid0n-progress-indeterminate 1.4s linear infinite;
 }
 
 @keyframes p0seid0n-fade-in {
@@ -192,7 +191,7 @@
 @keyframes p0seid0n-check-in {
   from {
     opacity: 0;
-    transform: scale(0.4);
+    transform: scale(0.85);
   }
   to {
     opacity: 1;
@@ -207,29 +206,7 @@
   }
   to {
     opacity: 0;
-    transform: scale(0.4);
-  }
-}
-
-@keyframes p0seid0n-accordion-down {
-  from {
-    height: 0;
-    opacity: 0;
-  }
-  to {
-    height: var(--accordion-panel-height);
-    opacity: 1;
-  }
-}
-
-@keyframes p0seid0n-accordion-up {
-  from {
-    height: var(--accordion-panel-height);
-    opacity: 1;
-  }
-  to {
-    height: 0;
-    opacity: 0;
+    transform: scale(0.85);
   }
 }
 

@@ -30,7 +30,7 @@ const forwarded = computed(() => {
 
 <template>
   <AlertDialogBackdrop
-    class="fixed inset-0 z-40 bg-[color-mix(in_oklab,var(--color-ink)_45%,transparent)] motion-safe:animate-fade-in data-ending-style:motion-safe:animate-fade-out"
+    class="fixed inset-0 z-40 bg-[color-mix(in_oklab,var(--color-ink)_45%,transparent)] motion-safe:transition-opacity motion-safe:duration-[var(--p0seid0n-duration-slow)] motion-safe:ease-out-expo data-starting-style:motion-safe:opacity-0 data-ending-style:motion-safe:duration-[var(--p0seid0n-duration-fast)] data-ending-style:motion-safe:opacity-0"
   />
   <SdkAlertDialogContent
     v-bind="forwarded"
@@ -40,7 +40,7 @@ const forwarded = computed(() => {
       cn(
         'fixed inset-0 z-50 m-auto block h-fit w-[min(28rem,calc(100vw-2rem))]',
         'rounded-panel border border-line bg-raised p-6 shadow-popup outline-none',
-        'motion-safe:animate-dialog-in data-ending-style:motion-safe:animate-dialog-out',
+        'motion-safe:transition-[opacity,scale,translate] motion-safe:duration-[var(--p0seid0n-duration-slow)] motion-safe:ease-out-expo data-starting-style:motion-safe:translate-y-1.5 data-starting-style:motion-safe:scale-[0.96] data-starting-style:motion-safe:opacity-0 data-ending-style:motion-safe:duration-[var(--p0seid0n-duration-fast)] data-ending-style:motion-safe:translate-y-1 data-ending-style:motion-safe:scale-[0.97] data-ending-style:motion-safe:opacity-0',
         attrs.class as ClassValue,
       )
     "

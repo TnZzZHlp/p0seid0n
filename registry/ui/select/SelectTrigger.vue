@@ -41,7 +41,7 @@ const ariaInvalid = computed(() => {
     :aria-invalid="ariaInvalid"
     :class="
       cn(
-        'inline-flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-control border border-line bg-control px-3 text-[15px] text-ink',
+        'group inline-flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-control border border-line bg-control px-3 text-[15px] text-ink',
         'data-[placeholder]:text-ink-muted [&>span]:line-clamp-1 after:hidden',
         'outline-none focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ink',
         'aria-[invalid=true]:border-danger aria-[invalid=true]:focus-visible:outline-danger',
@@ -55,7 +55,7 @@ const ariaInvalid = computed(() => {
     <span aria-hidden="true" class="inline-flex shrink-0">
       <slot name="icon">
         <svg
-          class="size-4 shrink-0 text-ink-muted"
+          class="size-4 shrink-0 text-ink-muted transition-[rotate] duration-[var(--p0seid0n-duration-normal)] ease-out-expo group-data-open:rotate-180 motion-reduce:transition-none"
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
