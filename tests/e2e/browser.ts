@@ -357,7 +357,9 @@ export class BrowserSession {
       try {
         await cleanupBrowser(chrome, server, tempRoot)
       } catch (cleanupError) {
-        throw new AggregateError([error, cleanupError], 'Chrome launch and cleanup failed')
+        throw new AggregateError([error, cleanupError], 'Chrome launch and cleanup failed', {
+          cause: cleanupError,
+        })
       }
       throw error
     }
