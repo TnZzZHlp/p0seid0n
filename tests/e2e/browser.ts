@@ -1,5 +1,6 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs'
+import { rm } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { delimiter, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path'
@@ -188,6 +189,30 @@ function waitForDevToolsWs(chrome: ChildProcess, timeoutMs = 15_000): Promise<st
   })
 }
 
+async function stopChrome(chrome: ChildProcess): Promise<void> {
+  if (chrome.pid === undefined || chrome.exitCode !== null || chrome.signalCode !== null) return
+
+  await new Promise<void>((resolveExit) => {
+    const timer = setTimeout(() => {
+      chrome.kill('SIGKILL')
+    }, 2000)
+    chrome.once('exit', () => {
+      clearTimeout(timer)
+      resolveExit()
+    })
+    chrome.kill('SIGTERM')
+  })
+}
+
+async function cleanupBrowser(chrome: ChildProcess, server: Server, tempRoot: string): Promise<void> {
+  await stopChrome(chrome)
+  await new Promise<void>((resolveClose) => {
+    server.close(() => resolveClose())
+  })
+  // Chrome helpers can finish writing their profile just after the parent exits.
+  await rm(tempRoot, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
+}
+
 function formatRemoteObject(obj: Record<string, unknown>): string {
   if (typeof obj.description === 'string') return obj.description
   if ('value' in obj) return String(obj.value)
@@ -329,9 +354,13 @@ export class BrowserSession {
       })
       return session
     } catch (error) {
-      chrome.kill('SIGKILL')
-      server.close()
-      rmSync(tempRoot, { recursive: true, force: true })
+      try {
+        await cleanupBrowser(chrome, server, tempRoot)
+      } catch (cleanupError) {
+        throw new AggregateError([error, cleanupError], 'Chrome launch and cleanup failed', {
+          cause: cleanupError,
+        })
+      }
       throw error
     }
   }
@@ -475,24 +504,7 @@ export class BrowserSession {
       // WebSocket may already be closed.
     }
 
-    if (this.chrome.exitCode === null) {
-      await new Promise<void>((resolveExit) => {
-        const timer = setTimeout(() => {
-          this.chrome.kill('SIGKILL')
-          resolveExit()
-        }, 2000)
-        this.chrome.once('exit', () => {
-          clearTimeout(timer)
-          resolveExit()
-        })
-        this.chrome.kill('SIGTERM')
-      })
-    }
-
-    await new Promise<void>((resolveClose) => {
-      this.server.close(() => resolveClose())
-    })
-    rmSync(this.tempRoot, { recursive: true, force: true })
+    await cleanupBrowser(this.chrome, this.server, this.tempRoot)
   }
 
   private async scrollAndGetCenter(
